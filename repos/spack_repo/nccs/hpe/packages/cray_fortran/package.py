@@ -16,6 +16,10 @@ from spack_repo.nccs.build_systems.tarball import (
 )
 
 _VERSION_HASH_MAP: Dict = {
+    "22.0.1": {
+        "rhel-x86_64": "7c604ee931742a4b66f30ae76c7b319e3f732c8a9721bd40d84512503f3d6f72",
+        "sles-x86_64": "5872126058e2684148f1b788879e9d1979a8d4b23c811e5e2d2b5641a50a8574",
+    },
     "22.0.0": {
         "rhel-x86_64": "8da05bbdaae6ca9104429328388b7d86a3cc5514b59d790c290efaf5e2404978",
         "sles-x86_64": "64b230d99776af99634b84697ff3b38f1a895d76c2f5904ae2e796933ebe6357",
