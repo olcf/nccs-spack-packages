@@ -20,6 +20,26 @@ _BLANK_FILE_HASH: str = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991
 _TOOLCHAINS: List[str] = ["amd", "cray", "gnu", "intel"]
 
 _VERSION_HASH_MAP: Dict = {
+    "9.2.2": {
+        "rhel-x86_64-cray": "43c127d30dfdc3aa921e348df259f8b2b60992002cb54f4bc6db7deb4b2729c6",
+        "sles-x86_64-cray": "58354e1e768cabd171fb501a563f2d9b3b724a6862ec00ef4a30e10c2180a1ea",
+        "rhel-x86_64-amd": "38ccc5251b38c34e5b8afb64bc5abc56adc630e1d22039c06ffaadb9e1a08deb",
+        "sles-x86_64-amd": "2e6590d83f46e09f1e9724acc8814b5076c8ed875f1093ae3d83bea345c5b39d",
+        "rhel-x86_64-gnu": "c24e0d84ca2e22b68ed308869f029cd77e42aa79946ecef6b81a36357f2e27ee",
+        "sles-x86_64-gnu": "eeaf297fa51acbffb1343987fb9e7b90583b3d2b446b7d81e86cc3e9217a39f6",
+        "rhel-x86_64-intel": "e6047bf351f2514ae8647548a4b1cdfe68229edc315535b92fc87d1c1d703267",
+        "sles-x86_64-intel": "dabad11625398da0729db8a2d48f700699e8baccf2ff4c5b8a72acefea1596f2",
+    },
+    "9.2.1-dev": {
+        "rhel-x86_64-cray": "2405a14255da496a103891d601601a2306e37dc5e60771a79e4465812e90c199",
+        "sles-x86_64-cray": "d487269dfca1a476d0a8bc1adf73a81165d38fbcd0c9c697b82571ac71602065",
+        "rhel-x86_64-amd": "c8c18aef44d6b8155bd4e81c79cc98c817c9c9495f5fcd16d03b755e32401051",
+        "sles-x86_64-amd": "beadf46826496180ec27f3c03c4ed210229b2d9cce8d71942c82ac325c2ec27d",
+        "rhel-x86_64-gnu": "6f66ad5bab531b73a3edd8ee75514a6feafd78c18ca78af1b601712e42a0aa3c",
+        "sles-x86_64-gnu": "6219e45210bf9461ce576706598fbbe91f548592415e76e9e59a9be23337c027",
+        "rhel-x86_64-intel": "421ba7c28eac48cbbef3a656fbd852a7a3481788938f3d1e704d5e06139136f7",
+        "sles-x86_64-intel": "08ce1d6ea31555427c4f31d7d403286370696076c3f9205de8e313cd785497bc",
+    },
     "9.2.0": {
         "rhel-x86_64-cray": "e8ae9bd80822b84836ee8057641ced150fcdf475b60db4868ea83a8f0eba9c1f",
         "sles-x86_64-cray": "fe7da6ce3df99c9aa359bfb75ab9886028679ff2d0b01d736a2e5852cec77dbc",
@@ -30,21 +50,14 @@ _VERSION_HASH_MAP: Dict = {
         "rhel-x86_64-intel": "158c4b0a0d8174ec09b98faf8d23cd4f6b773a0684eb03e38fefb25ee951335d",
         "sles-x86_64-intel": "0e7d814da916795c9c3baaa7227c76af980273172654d54c0732185eeb4df9f2",
     },
-    "9.2.1": {
-        "rhel-x86_64-cray": "2405a14255da496a103891d601601a2306e37dc5e60771a79e4465812e90c199",
-        "sles-x86_64-cray": "d487269dfca1a476d0a8bc1adf73a81165d38fbcd0c9c697b82571ac71602065",
-        "rhel-x86_64-amd": "c8c18aef44d6b8155bd4e81c79cc98c817c9c9495f5fcd16d03b755e32401051",
-        "sles-x86_64-amd": "beadf46826496180ec27f3c03c4ed210229b2d9cce8d71942c82ac325c2ec27d",
-        "rhel-x86_64-gnu": "6f66ad5bab531b73a3edd8ee75514a6feafd78c18ca78af1b601712e42a0aa3c",
-        "sles-x86_64-gnu": "6219e45210bf9461ce576706598fbbe91f548592415e76e9e59a9be23337c027",
-        "rhel-x86_64-intel": "421ba7c28eac48cbbef3a656fbd852a7a3481788938f3d1e704d5e06139136f7",
-        "sles-x86_64-intel": "08ce1d6ea31555427c4f31d7d403286370696076c3f9205de8e313cd785497bc",
-    },
 }
 
+_DEPRECATED_VERSIONS: Set[str] = {"9.2.1-dev"}
+
 _GTL_VERSION_MAP: Dict = {
+    "9.2.2": "0.1.7",
+    "9.2.1-dev": "0.1.7",
     "9.2.0": "0.1.7",
-    "9.2.1": "0.1.7",
 }
 
 
@@ -71,7 +84,13 @@ class CrayMpich(TarballPackage, CudaPackage, ROCmPackage):
 
     # versions & source
     for _version, targets in _VERSION_HASH_MAP.items():
-        version(_version, url=_BLANK_FILE_URL, expand=False, sha256=_BLANK_FILE_HASH)
+        version(
+            _version,
+            url=_BLANK_FILE_URL,
+            expand=False,
+            sha256=_BLANK_FILE_HASH,
+            deprecated=_version in _DEPRECATED_VERSIONS,
+        )
         for toolchain in _TOOLCHAINS:
             key: str = f"{map_to_enterprise_distro(distro.id())}-{platform.machine()}-{toolchain}"
             if key not in targets:
