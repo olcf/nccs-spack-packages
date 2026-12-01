@@ -30,7 +30,7 @@ _VERSION_HASH_MAP: Dict = {
         "rhel-x86_64-intel": "e6047bf351f2514ae8647548a4b1cdfe68229edc315535b92fc87d1c1d703267",
         "sles-x86_64-intel": "dabad11625398da0729db8a2d48f700699e8baccf2ff4c5b8a72acefea1596f2",
     },
-    "9.2.1": {
+    "9.2.1-dev": {
         "rhel-x86_64-cray": "2405a14255da496a103891d601601a2306e37dc5e60771a79e4465812e90c199",
         "sles-x86_64-cray": "d487269dfca1a476d0a8bc1adf73a81165d38fbcd0c9c697b82571ac71602065",
         "rhel-x86_64-amd": "c8c18aef44d6b8155bd4e81c79cc98c817c9c9495f5fcd16d03b755e32401051",
@@ -52,9 +52,11 @@ _VERSION_HASH_MAP: Dict = {
     },
 }
 
+_DEPRECATED_VERSIONS: Set[str] = {"9.2.1-dev"}
+
 _GTL_VERSION_MAP: Dict = {
     "9.2.2": "0.1.7",
-    "9.2.1": "0.1.7",
+    "9.2.1-dev": "0.1.7",
     "9.2.0": "0.1.7",
 }
 
@@ -82,7 +84,13 @@ class CrayMpich(TarballPackage, CudaPackage, ROCmPackage):
 
     # versions & source
     for _version, targets in _VERSION_HASH_MAP.items():
-        version(_version, url=_BLANK_FILE_URL, expand=False, sha256=_BLANK_FILE_HASH)
+        version(
+            _version,
+            url=_BLANK_FILE_URL,
+            expand=False,
+            sha256=_BLANK_FILE_HASH,
+            deprecated=_version in _DEPRECATED_VERSIONS,
+        )
         for toolchain in _TOOLCHAINS:
             key: str = f"{map_to_enterprise_distro(distro.id())}-{platform.machine()}-{toolchain}"
             if key not in targets:

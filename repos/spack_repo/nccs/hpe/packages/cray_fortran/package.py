@@ -2,7 +2,7 @@
 
 import platform
 from pathlib import Path
-from typing import Dict, Optional
+from typing import Dict, Optional, Set
 
 from spack.package import *
 from spack.vendor import distro
@@ -25,6 +25,8 @@ _VERSION_HASH_MAP: Dict = {
         "sles-x86_64": "64b230d99776af99634b84697ff3b38f1a895d76c2f5904ae2e796933ebe6357",
     },
 }
+
+_DEPRECATED_VERSIONS: Set[str] = set()
 
 
 class CrayFortran(TarballPackage, CudaPackage, ROCmPackage, CompilerPackage):
@@ -57,7 +59,7 @@ class CrayFortran(TarballPackage, CudaPackage, ROCmPackage, CompilerPackage):
         _hash: Optional[str] = targets.get(key)
         if _hash:
             tarball_extra_context: Dict = {"short_hash": _hash[:7]}
-            version(_version, sha256=_hash)
+            version(_version, sha256=_hash, deprecated=_version in _DEPRECATED_VERSIONS)
 
     variant(
         "shmem",

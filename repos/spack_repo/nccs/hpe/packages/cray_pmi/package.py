@@ -1,7 +1,7 @@
 # Copyright ORNL
 
 import platform
-from typing import Dict, Optional
+from typing import Dict, Optional, Set
 
 from spack.package import *
 from spack.vendor import distro
@@ -17,6 +17,8 @@ _VERSION_HASH_MAP: Dict = {
         "sles-x86_64": "b794d03eb8c6aa37c480c841fc037699ba102171658051523b40a3516fadb1d8",
     },
 }
+
+_DEPRECATED_VERSIONS: Set[str] = set()
 
 
 class CrayPmi(TarballPackage):
@@ -40,7 +42,7 @@ class CrayPmi(TarballPackage):
         _hash: Optional[str] = targets.get(key)
         if _hash:
             tarball_extra_context: Dict = {"short_hash": _hash[:7]}
-            version(_version, sha256=_hash)
+            version(_version, sha256=_hash, deprecated=_version in _DEPRECATED_VERSIONS)
 
     depends_on("cray-libpals")
 
