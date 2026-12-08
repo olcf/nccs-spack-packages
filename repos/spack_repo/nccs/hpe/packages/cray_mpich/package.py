@@ -17,10 +17,12 @@ from spack_repo.nccs.build_systems.tarball import (
 _BLANK_FILE_URL: str = f"file://{Path(__file__).resolve().parent.joinpath('BLANK')}"
 _BLANK_FILE_HASH: str = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 
-_TOOLCHAINS: List[str] = ["amd", "cray", "gnu", "intel"]
+_TOOLCHAINS: List[str] = ["amd", "aocc", "cray", "gnu", "intel", "nvidia"]
 
 _VERSION_HASH_MAP: Dict = {
     "9.2.2": {
+        "rhel-x86_64-aocc": "d337b27add2b9b415971c7667debd29913ee3fbe49153d07924c2ee1ee7daefd",
+        "rhel-x86_64-nvidia": "bba6d33dbe365fe5e5092cf4df7e61c0b754c6a18e29fc78d8eae6edaedf76e4",
         "rhel-x86_64-cray": "43c127d30dfdc3aa921e348df259f8b2b60992002cb54f4bc6db7deb4b2729c6",
         "sles-x86_64-cray": "58354e1e768cabd171fb501a563f2d9b3b724a6862ec00ef4a30e10c2180a1ea",
         "rhel-x86_64-amd": "38ccc5251b38c34e5b8afb64bc5abc56adc630e1d22039c06ffaadb9e1a08deb",
