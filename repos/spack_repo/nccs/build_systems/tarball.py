@@ -92,6 +92,7 @@ def get_base_tarball_url() -> str:
     else:
         return "https://gitlab.ccs.ornl.gov/api/v4/projects/saue-software%2Frpm-tarball-ci/packages/generic"
 
+
 class TarballPackage(PackageBase):
     """Specialized class for installing tarballs."""
 
