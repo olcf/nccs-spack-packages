@@ -40,7 +40,7 @@ class CrayShmem(TarballPackage):
         "lib64/pkgconfig/smaf.pc",
     ]
 
-    tarball_version_context: Dict[str, Dict] = {}
+    tarball_version_context: Dict[str, Dict] = {}  # noqa: RUF012
 
     for _version, targets in _VERSION_HASH_MAP.items():
         key: str = f"{map_to_enterprise_distro(distro.id())}-{platform.machine()}"
