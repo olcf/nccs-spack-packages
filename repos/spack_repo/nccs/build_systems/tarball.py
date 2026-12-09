@@ -97,6 +97,7 @@ class TarballPackage(PackageBase):
 
     tarball_url_template: str = ""
     tarball_extra_context: Dict = {}  # noqa: RUF012
+    tarball_version_context: Dict[str, Dict] = {}  # noqa: RUF012
     tarball_templated_files: List[str] = []  # noqa: RUF012
     tarball_source_prefix: str = ""
 
@@ -164,6 +165,7 @@ class TarballPackage(PackageBase):
 
         # custom context
         context.update(self.tarball_extra_context)
+        context.update(self.tarball_version_context.get(str(self.version), {}))
 
         return context
 
