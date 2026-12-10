@@ -115,10 +115,12 @@ class CrayMpich(TarballPackage, CudaPackage, ROCmPackage):
     )
 
     # compiler requierments
+    requires("%fortran=aocc", when="toolchain=aocc")
     requires("%fortran=llvm-amdgpu", when="toolchain=amd")
     requires("%fortran=cray-fortran", when="toolchain=cray")
     requires("%fortran=gcc", when="toolchain=gnu")
     requires("%fortran=intel-oneapi-compilers", when="toolchain=intel")
+    requires("%fortran=nvhpc", when="toolchain=nvidia")
 
     depends_on("cray-pmi")
     depends_on("cray-xpmem")
