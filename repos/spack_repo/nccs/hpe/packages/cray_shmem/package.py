@@ -40,11 +40,13 @@ class CrayShmem(TarballPackage):
         "lib64/pkgconfig/smaf.pc",
     ]
 
+    tarball_version_context: Dict[str, Dict] = {}  # noqa: RUF012
+
     for _version, targets in _VERSION_HASH_MAP.items():
         key: str = f"{map_to_enterprise_distro(distro.id())}-{platform.machine()}"
         _hash: Optional[str] = targets.get(key)
         if _hash:
-            tarball_extra_context: Dict = {"short_hash": _hash[:7]}
+            tarball_version_context[_version] = {"short_hash": _hash[:7]}
             version(_version, sha256=_hash, deprecated=_version in _DEPRECATED_VERSIONS)
 
     depends_on("libfabric")

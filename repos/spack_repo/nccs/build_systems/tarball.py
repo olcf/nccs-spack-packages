@@ -89,7 +89,8 @@ def map_to_enterprise_distro(distribution: str) -> str:
 def get_base_tarball_url() -> str:
     if "NCCS_BASE_TARBALL_URL" in os.environ:
         return str(os.getenv("NCCS_BASE_TARBALL_URL"))
-    raise ValueError("environment variable 'NCCS_BASE_TARBALL_URL' is not set")
+    else:
+        return "https://gitlab.ccs.ornl.gov/api/v4/projects/saue-software%2Frpm-tarball-ci/packages/generic"
 
 
 class TarballPackage(PackageBase):
@@ -97,6 +98,7 @@ class TarballPackage(PackageBase):
 
     tarball_url_template: str = ""
     tarball_extra_context: Dict = {}  # noqa: RUF012
+    tarball_version_context: Dict[str, Dict] = {}  # noqa: RUF012
     tarball_templated_files: List[str] = []  # noqa: RUF012
     tarball_source_prefix: str = ""
 
@@ -164,6 +166,7 @@ class TarballPackage(PackageBase):
 
         # custom context
         context.update(self.tarball_extra_context)
+        context.update(self.tarball_version_context.get(str(self.version), {}))
 
         return context
 
