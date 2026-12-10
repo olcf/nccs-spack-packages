@@ -224,7 +224,8 @@ class CrayMpich(TarballPackage, CudaPackage, ROCmPackage):
                 gtl_library_fullpath: str = gtl_shared_libraries[0]
                 tty.debug(f"Selected GTL: {gtl_library_fullpath}")
 
-                gtl_library_directory = Path(gtl_library_fullpath).parent
+                gtl_library_path = Path(gtl_library_fullpath)
+                gtl_library_directory = Path(gtl_library_path).parent
                 gtl_library_name = Path(gtl_library_path.name.split("lib", 1)[1]).stem
 
                 # Early break. Only one GTL can be active at a given time.
